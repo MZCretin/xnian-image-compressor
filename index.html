@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Compressor | XNian Studio</title>
+    <meta
+      name="description"
+      content="Compress JPEG, PNG, and WebP images to a target size in your browser, with batch ZIP downloads and before/after comparison."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Image Compressor</h1>
+        <p>
+          Compress JPEG, PNG, and WebP images to a target size in your browser,
+          with batch ZIP downloads and before/after comparison.
+        </p>
+        <a
+          href="https://xnian.app/files/compress-image/?utm_source=github&utm_medium=referral&utm_campaign=compress_image"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Online demo at XNian Studio</a
+        >
+      </header>
+      <section
+        class="tool"
+        data-convert="compress-image"
+        data-ui='{"dropImages":"Drop {from} images here, or click to choose","drop":"Drop images here, or click to choose","dropNote":"They are converted in this browser and never uploaded. Converted files carry no metadata.","original":"Original","converted":"Converted","comparisonLine":"Comparison line. Use the left and right arrow keys to move it.","zoomLabel":"Zoom","fit":"Fit","saveAs":"Save as","quality":"Quality","longestSide":"Longest side","sizeUnchanged":"unchanged","download":"Download","startOver":"Start over","enableJavaScript":"Enable JavaScript to convert images.","cannotSaveWebp":"This browser cannot save WebP, so PNG was used.","gifFirstFrame":"A GIF cannot be made smaller here. Only its first frame was saved.","savedAsPng":"Saved as PNG to keep the see-through areas.","becameJpeg":"This format cannot be saved again here, so it became a JPEG.","cannotDraw":"This browser cannot draw images.","cannotSave":"The image could not be saved.","sizeCapped":"This browser could not handle the full size, so the longest side is now 4096 px.","cannotSaveFormat":"This browser cannot save this format, so PNG was used.","keptAsIs":"kept as it is","couldNotBeOpened":"Could not be opened","working":"Working…","alreadySmallest":"already the smallest copy, so it is kept as it is","smaller":"{percent}% smaller","larger":"{percent}% larger","unchanged":"Unchanged","ready":"Ready","compare":"Compare","cannotOpen":"This file could not be opened as an image.","converting":"Converting {done} of {total}…","downloadImages":{"one":"Download image","other":"Download {n} images"},"pngHint":"PNG keeps every pixel, so the quality setting changes nothing for a PNG file.","pngHintResize":"PNG keeps every pixel, so the quality setting changes nothing for a PNG file. Use the size to make it smaller.","noneOpened":{"one":"None of the image could be opened. Use files such as JPG, PNG, WebP, or HEIC.","other":"None of the images can be opened. Use files such as JPG, PNG, WebP, or HEIC."},"someReady":{"one":"{ready} of {n} image is ready.","other":"{ready} of {n} images are ready."},"couldNotOpenCount":{"one":"{n} could not be opened.","other":"{n} could not be opened."},"allReady":{"one":"Your image is ready.","other":"{n} images are ready. They download together in one ZIP file."},"allReadyCompare":{"one":"Your image is ready. Drag the line in the preview to compare it with the original.","other":"{n} images are ready. Choose Compare beside a photo to preview it. They download together in one ZIP file."},"opening":{"one":"Opening {n} image…","other":"Opening {n} images…"},"downloaded":{"one":"Downloaded {n} image in one ZIP file.","other":"Downloaded {n} images in one ZIP file."},"maxFileSize":"Maximum size per image","manualSize":"Manual","customLimit":"Custom","limitInKb":"Size limit in KB","invalidLimit":"Enter a whole number of at least 1 KB.","cannotMeetLimit":"Could not reach the size limit.","fitsLimit":"Meets size limit","someFailedTarget":"Download the images that fit. See the file list for any errors.","noneReadyTarget":"No images are ready. See the file list for details."}'
+        data-targets='[{"value":"auto","label":"Same format"},{"value":"image/jpeg","label":"JPEG"},{"value":"image/png","label":"PNG"},{"value":"image/webp","label":"WebP"}]'
+        data-with-quality="true"
+        data-with-resize="true"
+        data-with-heic="false"
+        aria-label="Choose JPEG, PNG, or WebP images. Files are processed in your browser."
+      >
+        <div class="tool-body">
+          <label class="drop" tabindex="0" data-drop
+            ><input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              hidden
+              data-file
+            /><strong>Drop images here, or click to choose</strong
+            ><span
+              >They are converted in this browser and never uploaded. Converted
+              files carry no metadata.</span
+            ></label
+          >
+          <fieldset class="options" data-size-options>
+            <legend>Maximum size per image</legend>
+            <div class="segmented">
+              <label
+                ><input
+                  type="radio"
+                  name="compress-image-limit"
+                  value="100"
+                  checked
+                  data-limit
+                /><span>100 KB</span></label
+              ><label
+                ><input
+                  type="radio"
+                  name="compress-image-limit"
+                  value="50"
+                  data-limit
+                /><span>50 KB</span></label
+              ><label
+                ><input
+                  type="radio"
+                  name="compress-image-limit"
+                  value="200"
+                  data-limit
+                /><span>200 KB</span></label
+              ><label
+                ><input
+                  type="radio"
+                  name="compress-image-limit"
+                  value="custom"
+                  data-limit
+                /><span>Custom</span></label
+              ><label
+                ><input
+                  type="radio"
+                  name="compress-image-limit"
+                  value="manual"
+                  data-limit
+                /><span>Manual</span></label
+              >
+            </div>
+            <label class="field" data-limit-field hidden
+              ><span>Size limit in KB</span
+              ><input
+                type="number"
+                inputmode="numeric"
+                min="1"
+                step="1"
+                value="100"
+                required
+                data-limit-kb
+            /></label>
+          </fieldset>
+          <div class="ci-controls" data-controls hidden>
+            <label class="field"
+              ><span>Save as</span
+              ><select data-format>
+                <option value="auto" selected>Same format</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select></label
+            ><label class="field" data-manual
+              ><span>Quality <b data-quality-label>90</b>%</span
+              ><input
+                type="range"
+                min="40"
+                max="100"
+                step="1"
+                value="90"
+                data-quality /></label
+            ><label class="field" data-manual
+              ><span>Longest side <b data-side-label>unchanged</b></span
+              ><input
+                type="range"
+                min="400"
+                max="4000"
+                step="100"
+                value="4000"
+                data-side
+            /></label>
+          </div>
+          <p class="ci-hint" data-hint hidden></p>
+          <ul class="files" data-list></ul>
+          <div class="tool-row" data-actions hidden>
+            <button type="button" class="button" data-download disabled>
+              Download</button
+            ><button type="button" class="button secondary" data-clear disabled>
+              Start over
+            </button>
+          </div>
+          <p class="status" data-status role="status">
+            Choose JPEG, PNG, or WebP images. Files are processed in your
+            browser.
+          </p>
+          <figure class="ci-figure" data-compare hidden>
+            <div class="ci-view" data-view>
+              <div class="ci-world" data-world>
+                <img alt="" draggable="false" data-before />
+                <div class="ci-after" data-after>
+                  <img alt="" draggable="false" data-result />
+                </div>
+              </div>
+              <span class="ci-tag">Original</span
+              ><span class="ci-tag ci-tag-end">Converted</span
+              ><button
+                type="button"
+                class="ci-divider"
+                data-divider
+                aria-label="Comparison line. Use the left and right arrow keys to move it."
+                disabled
+              ></button>
+            </div>
+            <figcaption class="ci-caption">
+              <span data-caption></span>
+              <div class="ci-zoom" role="group" aria-label="Zoom">
+                <button
+                  type="button"
+                  data-zoom="fit"
+                  aria-pressed="true"
+                  disabled
+                >
+                  Fit</button
+                ><button
+                  type="button"
+                  data-zoom="1"
+                  aria-pressed="false"
+                  disabled
+                >
+                  100%</button
+                ><button
+                  type="button"
+                  data-zoom="2"
+                  aria-pressed="false"
+                  disabled
+                >
+                  200%</button
+                ><button
+                  type="button"
+                  data-zoom="4"
+                  aria-pressed="false"
+                  disabled
+                >
+                  400%
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+          <noscript
+            ><p class="status">
+              Enable JavaScript to convert images.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <footer>
+        <p>
+          Made by <a href="https://github.com/MZCretin">MZCretin</a> ·
+          <a
+            href="https://xnian.app/files/compress-image/?utm_source=github&utm_medium=referral&utm_campaign=compress_image"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Try Image Compressor online</a
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
